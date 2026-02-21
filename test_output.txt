@@ -1,0 +1,60 @@
+
+> cloudflare-worker-proxy@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js
+
+  console.log
+    Handling proxy for: null
+
+      at handleProxy (src/index.js:40:11)
+
+  console.log
+    Fetch name: mockConstructor
+
+      at handleProxy (src/index.js:41:11)
+
+  console.log
+    Handling proxy for: invalid-url
+
+      at handleProxy (src/index.js:40:11)
+
+  console.log
+    Fetch name: mockConstructor
+
+      at handleProxy (src/index.js:41:11)
+
+  console.log
+    Handling proxy for: https://example.com/api
+
+      at handleProxy (src/index.js:40:11)
+
+  console.log
+    Fetch name: mockConstructor
+
+      at handleProxy (src/index.js:41:11)
+
+  console.log
+    Handling proxy for: https://example.com/submit
+
+      at handleProxy (src/index.js:40:11)
+
+  console.log
+    Fetch name: mockConstructor
+
+      at handleProxy (src/index.js:41:11)
+
+(node:101160) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/index.test.js
+  Worker Proxy
+    ✓ GET /health returns 200 OK (8 ms)
+    ✓ GET /proxy missing url param returns 400 (21 ms)
+    ✓ GET /proxy with invalid url returns 400 (4 ms)
+    ✓ GET /proxy with valid url forwards request (5 ms)
+    ✓ POST /proxy forwards body (8 ms)
+    ✓ OPTIONS request handles CORS preflight (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        0.299 s, estimated 1 s
+Ran all test suites.
